@@ -12,6 +12,11 @@ dependencies = [
 [project.scripts]
 edital-claro = "edital_claro.cli:main"
 
+[project.optional-dependencies]
+semantic = [
+    "sentence-transformers>=3.0,<4",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.3,<9",
