@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from edital_claro.answer import ask, format_result
+from edital_claro.eval import evaluate, load_cases, write_report
 from edital_claro.fixtures import load_fiction_chunks
 from edital_claro.ingest import ingest_manifest
 
@@ -34,6 +35,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Edital fictício rotulado. Substitui o corpus público nesta consulta.",
     )
     ask_cmd.add_argument("--json", action="store_true")
+    eval_cmd = commands.add_parser("eval", help="Métricas no split congelado")
+    eval_cmd.add_argument("--cases", type=Path, default=Path("data/eval/cases.json"))
+    eval_cmd.add_argument("--manifest", type=Path, default=Path("data/corpus/manifest.json"))
+    eval_cmd.add_argument("--split", choices=("test", "dev", "all"), default="test")
+    eval_cmd.add_argument("--out", type=Path, default=Path("data/derived/eval.json"))
     args = parser.parse_args(argv)
     if args.command == "ingest":
         chunks = ingest_manifest(args.manifest)
@@ -43,6 +49,14 @@ def main(argv: list[str] | None = None) -> int:
                 handle.write(json.dumps(chunk.to_dict(), ensure_ascii=False) + "\n")
         documents = len({chunk.document_id for chunk in chunks})
         print(f"documentos={documents} chunks={len(chunks)} out={args.out}")
+        return 0
+    if args.command == "eval":
+        dataset_id, cases = load_cases(args.cases, args.split)
+        chunks = ingest_manifest(args.manifest)
+        report = evaluate(cases, chunks, dataset_id=dataset_id, split=args.split)
+        write_report(report, args.out)
+        print(json.dumps(report["metrics"], ensure_ascii=False, indent=2))
+        print(f"out={args.out}")
         return 0
     if args.fixture:
         chunks = load_fiction_chunks(args.fixture)

@@ -130,14 +130,21 @@ def _quote_from(chunk: Chunk, question: str) -> str | None:
     return normalize(best)[:280]
 
 
+def rank_chunks(question: str, chunks: list[Chunk], k: int = 3) -> list[Chunk]:
+    if not chunks:
+        return []
+    corpus = [tokenize(chunk.text) for chunk in chunks]
+    bm25 = BM25Okapi(corpus)
+    query = tokenize(question)
+    scores = bm25.get_scores(query if query else [""])
+    order = sorted(range(len(chunks)), key=lambda index: scores[index], reverse=True)
+    return [chunks[index] for index in order[:k]]
+
+
 def ask(question: str, chunks: list[Chunk], k: int = 3) -> AskResult:
     if not chunks:
         return AskResult("abstain", None, (), "corpus vazio")
-    corpus = [tokenize(chunk.text) for chunk in chunks]
-    bm25 = BM25Okapi(corpus)
-    scores = bm25.get_scores(tokenize(question))
-    order = sorted(range(len(chunks)), key=lambda index: scores[index], reverse=True)
-    ranked = [chunks[index] for index in order[:k]]
+    ranked = rank_chunks(question, chunks, k=k)
     for chunk in ranked:
         quote = _quote_from(chunk, question)
         if not quote:
