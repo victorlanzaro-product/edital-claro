@@ -14,15 +14,16 @@ def load_fiction_chunks(path: Path) -> list[Chunk]:
     if FICTION_LABEL not in raw.splitlines()[0]:
         raise ValueError("fixture sem rótulo FICTÍCIO na primeira linha")
     text = normalize(raw)
+    document_id = path.stem
     return [
         Chunk(
-            document_id="edital-ficticio-v1",
+            document_id=document_id,
             title="Edital Municipal de Exemplo nº 00/2099 (fictício)",
             section="1. DAS INSCRIÇÕES",
             page=1,
             location="pdf:1",
-            item_url="https://example.invalid/edital-ficticio-v1",
-            file_url="https://example.invalid/edital-ficticio-v1.md",
+            item_url=f"https://example.invalid/{document_id}",
+            file_url=f"https://example.invalid/{path.name}",
             accessed_on="2026-12-09",
             text=text,
         )

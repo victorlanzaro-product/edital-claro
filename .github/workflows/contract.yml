@@ -24,4 +24,5 @@ jobs:
           python-version: "3.12"
           enable-cache: false
       - run: uv sync --frozen
+      - run: uv run ruff check src tests
       - run: uv run pytest -q
