@@ -11,6 +11,8 @@ Projeto de portfólio que demonstra um pipeline Python de RAG sobre um corpus pe
 ## O que não prova
 Não é aconselhamento sobre concursos, não cobre todos os editais e não demonstra uso por pessoas ou eficácia em produção. As métricas se aplicam apenas ao corpus e às perguntas versionadas.
 
+Mapa do fluxo PDF → extração → chunks → índice em memória → recuperação → resposta/abstenção → citação: `docs/mapa-arquitetura.md`.
+
 ## Requisitos e instalação
 Python 3.12 e uv. Na raiz: `uv sync`.
 
