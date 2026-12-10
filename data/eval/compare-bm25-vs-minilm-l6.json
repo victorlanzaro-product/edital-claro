@@ -1,0 +1,326 @@
+{
+  "status": "compared",
+  "split": "test",
+  "k": 3,
+  "baseline_config": "bm25-extractive-v1",
+  "candidate_config": "semantic-minilm-l6-onnx-v1",
+  "n_retrieval_cases": 3,
+  "claim": "dataset pequeno; sem ganho estatístico",
+  "rows": [
+    {
+      "metric": "recall_at_3",
+      "baseline": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "candidate": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      }
+    },
+    {
+      "metric": "mrr_at_3",
+      "baseline": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334
+      },
+      "candidate": {
+        "numerator": 1.0,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      }
+    },
+    {
+      "metric": "citation_coverage",
+      "baseline": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "candidate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      }
+    },
+    {
+      "metric": "citation_support",
+      "baseline": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "candidate": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      }
+    },
+    {
+      "metric": "correct_abstention",
+      "baseline": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "candidate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      }
+    }
+  ],
+  "baseline": {
+    "config_id": "bm25-extractive-v1",
+    "dataset_id": "edital-claro-eval-v1",
+    "split": "test",
+    "k": 3,
+    "metrics": {
+      "recall_at_3": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "mrr_at_3": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334
+      },
+      "citation_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "citation_support": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "correct_abstention": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      }
+    },
+    "notes": {
+      "citation_support": "automático contra o trecho congelado; não é juiz LLM nem revisão humana",
+      "split": "métricas do split pedido; não ajustar parâmetros no test"
+    },
+    "cases": [
+      {
+        "id": "enap-100-equipe",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "answer",
+        "answer": "Nenhum dos integrantes listados no formulário de submissão de iniciativas, equipe executora, responsável institucional e superior do responsável poderá alegar, sob hipótese alguma, o desconhecimento das normas referidas neste edital.",
+        "citations": [
+          {
+            "document_id": "enap-edital-100-2022",
+            "page": 1,
+            "location": "pdf:1",
+            "quote": "Nenhum dos integrantes listados no formulário de submissão de iniciativas, equipe executora, responsável institucional e superior do responsável poderá alegar, sob hipótese alguma, o desconhecimento das normas referidas neste edital."
+          }
+        ],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": true,
+          "first_relevant_rank": 2,
+          "top_locations": [
+            "pdf:1",
+            "pdf:2",
+            "pdf:4"
+          ]
+        }
+      },
+      {
+        "id": "enap-100-data-submissao",
+        "split": "test",
+        "answerability": "unanswerable",
+        "status": "answer",
+        "answer": "a iniciativa submetida conte com, no mínimo, 6 (seis) meses de implementação, completados até a data de início do período de submissão de iniciativas no 28º Concurso Inovação no Setor Público; 4 .",
+        "citations": [
+          {
+            "document_id": "enap-edital-68-2024",
+            "page": 3,
+            "location": "pdf:3",
+            "quote": "a iniciativa submetida conte com, no mínimo, 6 (seis) meses de implementação, completados até a data de início do período de submissão de iniciativas no 28º Concurso Inovação no Setor Público; 4 ."
+          }
+        ],
+        "retrieval": {
+          "eligible": false
+        }
+      },
+      {
+        "id": "enap-77-enap",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "answer",
+        "answer": "São exceções à regra prevista no subitem 3.1 as equipes formadas exclusiva ou parcialmente por servidores ou empregados públicos em exercício funcional na Fundação Escola Nacional de Administração Pública (Enap), os quais não poderão participar deste concurso.",
+        "citations": [
+          {
+            "document_id": "enap-edital-77-2025",
+            "page": 2,
+            "location": "pdf:2",
+            "quote": "São exceções à regra prevista no subitem 3.1 as equipes formadas exclusiva ou parcialmente por servidores ou empregados públicos em exercício funcional na Fundação Escola Nacional de Administração Pública (Enap), os quais não poderão participar deste concurso."
+          }
+        ],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": true,
+          "first_relevant_rank": 1,
+          "top_locations": [
+            "pdf:2",
+            "pdf:1",
+            "pdf:2"
+          ]
+        }
+      },
+      {
+        "id": "esaf-18-taxa",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "answer",
+        "answer": "1.2 -A escolaridade, a taxa de inscrição e o número de vagas são os estabelecidos no quadro a seguir: Escolaridade: Curso superior concluído, em nível de graduação.",
+        "citations": [
+          {
+            "document_id": "esaf-edital-18-2014-afrfb",
+            "page": null,
+            "location": "odt-segment:1",
+            "quote": "1.2 -A escolaridade, a taxa de inscrição e o número de vagas são os estabelecidos no quadro a seguir: Escolaridade: Curso superior concluído, em nível de graduação."
+          }
+        ],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": true,
+          "first_relevant_rank": 1,
+          "top_locations": [
+            "odt-segment:1",
+            "odt-segment:2",
+            "odt-segment:3"
+          ]
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "config_id": "semantic-minilm-l6-onnx-v1",
+    "dataset_id": "edital-claro-eval-v1",
+    "split": "test",
+    "k": 3,
+    "metrics": {
+      "recall_at_3": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "mrr_at_3": {
+        "numerator": 1.0,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "citation_coverage": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "citation_support": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "correct_abstention": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      }
+    },
+    "notes": {
+      "citation_support": "automático contra o trecho congelado; não é juiz LLM nem revisão humana",
+      "split": "métricas do split pedido; não ajustar parâmetros no test"
+    },
+    "cases": [
+      {
+        "id": "enap-100-equipe",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "answer",
+        "answer": "O Concurso Inovação no Setor Público é uma iniciativa de estímulo à cultura da inovação, que tem por objetivos: I - incentivar nas diferentes esferas de governo a implementação de inovação em serviços, processos ou políticas públicas que produzam resultados positivos para o servi",
+        "citations": [
+          {
+            "document_id": "enap-edital-77-2025",
+            "page": 1,
+            "location": "pdf:1",
+            "quote": "O Concurso Inovação no Setor Público é uma iniciativa de estímulo à cultura da inovação, que tem por objetivos: I - incentivar nas diferentes esferas de governo a implementação de inovação em serviços, processos ou políticas públicas que produzam resultados positivos para o servi"
+          }
+        ],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": false,
+          "first_relevant_rank": null,
+          "top_locations": [
+            "pdf:1",
+            "pdf:4",
+            "pdf:1"
+          ]
+        }
+      },
+      {
+        "id": "enap-100-data-submissao",
+        "split": "test",
+        "answerability": "unanswerable",
+        "status": "abstain",
+        "answer": null,
+        "citations": [],
+        "retrieval": {
+          "eligible": false
+        }
+      },
+      {
+        "id": "enap-77-enap",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "abstain",
+        "answer": null,
+        "citations": [],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": false,
+          "first_relevant_rank": null,
+          "top_locations": [
+            "pdf:1",
+            "pdf:9",
+            "pdf:1"
+          ]
+        }
+      },
+      {
+        "id": "esaf-18-taxa",
+        "split": "test",
+        "answerability": "answerable",
+        "status": "answer",
+        "answer": "1.2 -A escolaridade, a taxa de inscrição e o número de vagas são os estabelecidos no quadro a seguir: Escolaridade: Curso superior concluído, em nível de graduação.",
+        "citations": [
+          {
+            "document_id": "esaf-edital-18-2014-afrfb",
+            "page": null,
+            "location": "odt-segment:1",
+            "quote": "1.2 -A escolaridade, a taxa de inscrição e o número de vagas são os estabelecidos no quadro a seguir: Escolaridade: Curso superior concluído, em nível de graduação."
+          }
+        ],
+        "retrieval": {
+          "eligible": true,
+          "recall_hit": true,
+          "first_relevant_rank": 1,
+          "top_locations": [
+            "odt-segment:1",
+            "odt-segment:15",
+            "pdf:9"
+          ]
+        }
+      }
+    ]
+  }
+}

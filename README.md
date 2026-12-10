@@ -34,13 +34,22 @@ Eval no split de teste (não ajustar parâmetros nesse conjunto):
 uv run edital-claro eval --split test --out data/derived/eval.json
 ```
 
-O arquivo traz Recall@3, MRR@3, cobertura e suporte de citação e abstenção correta, com numerador e denominador, mais o resultado por pergunta. O baseline congelado está em `data/eval/baseline-bm25-v1.json`. `uv run pytest` cobre parsing, metadados, citação quebrada, pergunta sem suporte e o harness. Ficha da consulta: `docs/verificacao-consulta.md`.
+O arquivo traz Recall@3, MRR@3, cobertura e suporte de citação e abstenção correta, com numerador e denominador, mais o resultado por pergunta. O baseline congelado está em `data/eval/baseline-bm25-v1.json`.
+
+Recuperação semântica é opcional e local, via ONNX Runtime e `Xenova/all-MiniLM-L6-v2` (quantizado). O CI não instala nem baixa modelo:
+
+```bash
+uv sync --extra semantic
+uv run edital-claro eval --split test --compare --out data/derived/compare.json
+```
+
+Se o extra ou o modelo faltarem, o comando registra o pulo e mantém o BM25. Tabela e limites: `docs/experimento-semantico.md`. `uv run pytest` não baixa modelo. Ficha da consulta: `docs/verificacao-consulta.md`.
 
 ## Dados e fontes
 Veja `data/README.md` para URLs, datas de acesso, termos de uso, versões, páginas e perguntas de avaliação. Não adicione dados privados.
 
 ## Reproduzir
-A ingestão, a consulta e o eval acima não baixam modelo e não usam chave. Comparação com recuperação semântica ainda não existe. Não exponha credenciais.
+A ingestão, a consulta BM25 e o eval padrão não baixam modelo e não usam chave. O extra `semantic` baixa um modelo aberto só na máquina local. Não exponha credenciais.
 
 ## Limitações e segurança
 Citações podem estar erradas; confira o documento original. Texto recuperado é dado não confiável. O sistema deve se abster sem suporte.

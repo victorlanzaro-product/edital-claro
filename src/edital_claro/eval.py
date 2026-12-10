@@ -8,6 +8,7 @@ Abstenção correta vale só para casos unanswerable.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 from edital_claro.answer import ask, citation_is_valid, rank_chunks
@@ -37,12 +38,17 @@ def _retrieval_hits(ranked: list[Chunk], evidence: list[dict]) -> list[int]:
     return ranks
 
 
+Ranker = Callable[[str, list[Chunk], int], list[Chunk]]
+
+
 def evaluate(
     cases: list[dict],
     chunks: list[Chunk],
     *,
     dataset_id: str,
     split: str,
+    ranker: Ranker | None = None,
+    config_id: str = CONFIG_ID,
 ) -> dict:
     rows: list[dict] = []
     recall_num = 0
@@ -56,9 +62,10 @@ def evaluate(
     abstain_num = 0
     abstain_den = 0
 
+    choose = ranker or rank_chunks
     for case in cases:
-        ranked = rank_chunks(case["question"], chunks, k=K)
-        result = ask(case["question"], chunks, k=K)
+        ranked = choose(case["question"], chunks, K)
+        result = ask(case["question"], chunks, k=K, ranker=choose)
         supporting = [item for item in case.get("evidence", []) if item.get("role") == "supports_answer"]
         retrieval: dict[str, object] = {"eligible": False}
         if supporting:
@@ -124,7 +131,7 @@ def evaluate(
         }
 
     return {
-        "config_id": CONFIG_ID,
+        "config_id": config_id,
         "dataset_id": dataset_id,
         "split": split,
         "k": K,
@@ -167,4 +174,34 @@ def metrics_view(report: dict) -> dict:
         "split": report["split"],
         "k": report["k"],
         "metrics": report["metrics"],
+    }
+
+
+def compare_reports(baseline: dict, candidate: dict) -> dict:
+    names = (
+        "recall_at_3",
+        "mrr_at_3",
+        "citation_coverage",
+        "citation_support",
+        "correct_abstention",
+    )
+    rows = []
+    for name in names:
+        left = baseline["metrics"][name]
+        right = candidate["metrics"][name]
+        rows.append(
+            {
+                "metric": name,
+                "baseline": left,
+                "candidate": right,
+            }
+        )
+    return {
+        "split": baseline["split"],
+        "k": baseline["k"],
+        "baseline_config": baseline["config_id"],
+        "candidate_config": candidate["config_id"],
+        "n_retrieval_cases": baseline["metrics"]["recall_at_3"]["denominator"],
+        "claim": "dataset pequeno; sem ganho estatístico",
+        "rows": rows,
     }

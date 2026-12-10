@@ -7,6 +7,7 @@ sem citação cujo trecho exista no chunk apontado.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from rank_bm25 import BM25Okapi
@@ -141,10 +142,19 @@ def rank_chunks(question: str, chunks: list[Chunk], k: int = 3) -> list[Chunk]:
     return [chunks[index] for index in order[:k]]
 
 
-def ask(question: str, chunks: list[Chunk], k: int = 3) -> AskResult:
+Ranker = Callable[[str, list[Chunk], int], list[Chunk]]
+
+
+def ask(
+    question: str,
+    chunks: list[Chunk],
+    k: int = 3,
+    ranker: Ranker | None = None,
+) -> AskResult:
     if not chunks:
         return AskResult("abstain", None, (), "corpus vazio")
-    ranked = rank_chunks(question, chunks, k=k)
+    choose = ranker or rank_chunks
+    ranked = choose(question, chunks, k)
     for chunk in ranked:
         quote = _quote_from(chunk, question)
         if not quote:
@@ -155,7 +165,7 @@ def ask(question: str, chunks: list[Chunk], k: int = 3) -> AskResult:
             location=chunk.location,
             quote=quote,
         )
-        result = AskResult("answer", quote, (citation,), "trecho recuperado por BM25")
+        result = AskResult("answer", quote, (citation,), "trecho recuperado")
         return require_valid_citations(result, chunks)
     return AskResult(
         "abstain",
