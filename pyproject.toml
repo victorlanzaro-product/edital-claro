@@ -14,7 +14,9 @@ edital-claro = "edital_claro.cli:main"
 
 [project.optional-dependencies]
 semantic = [
-    "sentence-transformers>=3.0,<4",
+    "huggingface-hub>=0.26,<1",
+    "onnxruntime>=1.19,<2",
+    "tokenizers>=0.20,<1",
 ]
 
 [dependency-groups]

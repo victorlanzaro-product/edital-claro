@@ -34,7 +34,7 @@ Manuais do candidato, portarias, comunicados, resultados, listas de isenção e 
 - Schema: [eval/dataset.schema.json](eval/dataset.schema.json)
 - Casos congelados em 2026-12-09: [eval/cases.json](eval/cases.json)
 - Rubrica: [eval/rubrica-suporte-citacao.md](eval/rubrica-suporte-citacao.md)
-- Baseline BM25 congelado no split `test`: [eval/baseline-bm25-v1.json](eval/baseline-bm25-v1.json). Relatório por pergunta: `data/derived/eval.json` (local, fora do git). Comparação semântica: `docs/experimento-semantico.md`.
+- Baseline BM25 congelado no split `test`: [eval/baseline-bm25-v1.json](eval/baseline-bm25-v1.json). Relatório por pergunta: `data/derived/eval.json` (local, fora do git). Compare BM25 vs MiniLM-L6 ONNX: [eval/compare-bm25-vs-minilm-l6.json](eval/compare-bm25-vs-minilm-l6.json). Tabela: `docs/experimento-semantico.md`.
 
 Splits fixos: `dev` e `test`. Não há split de treino. Não ajustar parâmetros no `test`.
 

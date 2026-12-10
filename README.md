@@ -36,7 +36,7 @@ uv run edital-claro eval --split test --out data/derived/eval.json
 
 O arquivo traz Recall@3, MRR@3, cobertura e suporte de citação e abstenção correta, com numerador e denominador, mais o resultado por pergunta. O baseline congelado está em `data/eval/baseline-bm25-v1.json`.
 
-Recuperação semântica é opcional e local. O CI não instala nem baixa modelo:
+Recuperação semântica é opcional e local, via ONNX Runtime e `Xenova/all-MiniLM-L6-v2` (quantizado). O CI não instala nem baixa modelo:
 
 ```bash
 uv sync --extra semantic

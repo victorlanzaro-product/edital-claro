@@ -1,38 +1,43 @@
 # Experimento: BM25 vs embeddings locais
 
-Split: `test` de `edital-claro-eval-v1`. k = 3. Configuração BM25: `bm25-extractive-v1`. Candidato previsto: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (`semantic-minilm-multilingual-v1`).
+Split: `test` de `edital-claro-eval-v1`. k = 3.
+
+- Baseline: `bm25-extractive-v1`
+- Candidato: `semantic-minilm-l6-onnx-v1` — modelo aberto `Xenova/all-MiniLM-L6-v2` (ONNX quantizado, 384 dimensões, CPU). English-centric MiniLM; não é o MiniLM multilíngue L12.
+
+Torch + `paraphrase-multilingual-MiniLM-L12-v2` não foi instalado: nesta máquina havia cerca de 3,5 Gi livres e o extra anterior puxava Torch/NVIDIA.
 
 Dataset pequeno (3 perguntas com evidência `supports_answer` no test). **Não há ganho estatístico.**
 
 ## Tabela (split test)
 
-| Métrica | Baseline BM25 | Candidato semântico |
+| Métrica | Baseline BM25 | Candidato MiniLM-L6 ONNX |
 |---|---|---|
-| Recall@3 | 3/3 = 1,0 | não executado |
-| MRR@3 | 2,5/3 ≈ 0,83 | não executado |
-| Cobertura de citação | 4/4 = 1,0 | não executado |
-| Suporte de citação (automático) | 1/3 ≈ 0,33 | não executado |
-| Abstenção correta | 0/1 = 0,0 | não executado |
+| Recall@3 | 3/3 = 1,0 | 1/3 ≈ 0,33 |
+| MRR@3 | 2,5/3 ≈ 0,83 | 1/3 ≈ 0,33 |
+| Cobertura de citação | 4/4 = 1,0 | 2/2 = 1,0 |
+| Suporte de citação (automático) | 1/3 ≈ 0,33 | 0/2 = 0,0 |
+| Abstenção correta | 0/1 = 0,0 | 1/1 = 1,0 |
 
-Fonte do baseline: `data/eval/baseline-bm25-v1.json`.
-
-## O que rodou nesta máquina
-
-- `uv run pytest -q` sem o extra `semantic`: o eval BM25 e o ranker com embedder falso passaram.
-- `uv run edital-claro eval --compare` sem o extra: status `semantic_skipped`; o relatório BM25 foi gravado.
-- O extra `semantic` não foi instalado aqui. O lockfile resolve `sentence-transformers` com Torch e pacotes NVIDIA. A máquina tinha cerca de 3,6 Gi de RAM disponível. Não houve download do modelo.
-
-Para repetir o candidato, fora do CI e com disco/RAM suficientes:
+Fonte: `data/eval/compare-bm25-vs-minilm-l6.json`, gerado por:
 
 ```bash
 uv sync --extra semantic
-uv run edital-claro eval --split test --compare --out data/derived/compare.json
+uv run edital-claro eval --split test --compare --out data/eval/compare-bm25-vs-minilm-l6.json
 ```
 
-O CI continua em `uv sync --frozen` + `pytest`, sem rede de modelo e sem API.
+## O que rodou nesta máquina
+
+- Extra `semantic`: `onnxruntime`, `tokenizers`, `huggingface-hub` (sem Torch).
+- Download local de `Xenova/all-MiniLM-L6-v2` (`onnx/model_quantized.onnx` + `tokenizer.json`).
+- Compare no split `test`: status `compared`, cerca de 11 s depois do modelo carregado.
+- `uv run pytest -q` sem o extra: 21 testes, sem baixar modelo.
+
+O CI continua em `uv sync --frozen` + `pytest`, sem extra e sem rede de modelo.
 
 ## Limites
 
-- O suporte 1/3 e a abstenção 0/1 descrevem o BM25 atual, não o harness.
-- Embeddings dependem de download local; o CI não os baixa.
+- O MiniLM-L6 é curto e treinado sobretudo em inglês; os editais são em português.
+- Recall e MRR do candidato ficaram abaixo do BM25 neste conjunto; isso não autoriza escolher um nem o outro para produção.
+- O suporte automático usa o trecho congelado, não um juiz LLM.
 - Texto recuperado continua dado não confiável.

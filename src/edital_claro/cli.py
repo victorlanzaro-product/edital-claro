@@ -10,7 +10,7 @@ from edital_claro.answer import ask, format_result, rank_chunks
 from edital_claro.eval import compare_reports, evaluate, load_cases, write_report
 from edital_claro.fixtures import load_fiction_chunks
 from edital_claro.ingest import ingest_manifest
-from edital_claro.semantic import SemanticUnavailable, semantic_ranker
+from edital_claro.semantic import CONFIG_ID as SEMANTIC_CONFIG, SemanticUnavailable, semantic_ranker
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
                     dataset_id=dataset_id,
                     split=args.split,
                     ranker=semantic_ranker(),
-                    config_id="semantic-minilm-multilingual-v1",
+                    config_id=SEMANTIC_CONFIG,
                 )
                 payload = {
                     "status": "compared",
@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.retriever == "semantic":
             try:
                 ranker = semantic_ranker()
-                config_id = "semantic-minilm-multilingual-v1"
+                config_id = SEMANTIC_CONFIG
             except SemanticUnavailable as error:
                 print(f"SEMÂNTICO INDISPONÍVEL: {error}")
                 print("O eval BM25 segue disponível com --retriever bm25.")
