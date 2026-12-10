@@ -1,11 +1,12 @@
 [project]
 name = "edital-claro"
 version = "0.1.0"
-description = "Ingestão rastreável de editais públicos para um RAG local."
+description = "Ingestão rastreável e consulta BM25 de editais públicos."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pypdf>=5.1,<6",
+    "rank-bm25>=0.2.2,<0.3",
 ]
 
 [project.scripts]

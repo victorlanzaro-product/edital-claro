@@ -1,0 +1,29 @@
+{
+  "label": "FICTÍCIO",
+  "document_id": "edital-ficticio-v1",
+  "source": "data/fixtures/edital-ficticio-v1.md",
+  "cases": [
+    {
+      "id": "fiction-answerable",
+      "question": "A inscrição no Edital Municipal de Exemplo nº 00/2099 é gratuita?",
+      "answerability": "answerable",
+      "expected_status": "answer",
+      "expected_answer_contains": "A inscrição é gratuita e feita apenas pelo sítio municipal até 31 de janeiro de 2099.",
+      "reference": {
+        "document_id": "edital-ficticio-v1",
+        "page": 1,
+        "quote": "A inscrição é gratuita e feita apenas pelo sítio municipal até 31 de janeiro de 2099."
+      }
+    },
+    {
+      "id": "fiction-unanswerable",
+      "question": "Qual é o valor da taxa de inscrição em reais no Edital Municipal de Exemplo nº 00/2099?",
+      "answerability": "unanswerable",
+      "expected_status": "abstain",
+      "expected_answer": null,
+      "reference": {
+        "note": "O edital fictício não informa taxa em reais. Não há trecho sustentador."
+      }
+    }
+  ]
+}

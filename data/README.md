@@ -25,6 +25,10 @@ Licença, igual nos quatro itens:
 
 Manuais do candidato, portarias, comunicados, resultados, listas de isenção e provas que estão no mesmo item da ENAP. Vários desses arquivos trazem nomes de pessoas. Não entram neste corpus.
 
+## Fixture fictícia da consulta
+
+`data/fixtures/edital-ficticio-v1.md` é um edital inventado, rotulado `FICTÍCIO` na primeira linha. Não é documento público. Serve só para os dois casos da issue 3 e para a ficha `docs/verificacao-consulta.md`.
+
 ## Dataset
 
 - Schema: [eval/dataset.schema.json](eval/dataset.schema.json)
