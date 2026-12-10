@@ -20,7 +20,7 @@ Ingestão, já existente:
 uv run edital-claro ingest --out data/derived/chunks.jsonl
 ```
 
-Cada linha é um chunk com documento, seção quando reconhecida, página ou segmento, URL do item, URL do arquivo e data de acesso. `uv run pytest` cobre parsing e metadados. `edital-claro eval` ainda não existe.
+Cada linha é um chunk com documento, seção, página ou segmento, URL do item, URL do arquivo e data de acesso. A seção é a que vale no início do trecho: um título que só aparece depois não rotula esse trecho. `uv run pytest` cobre parsing e metadados. `edital-claro eval` ainda não existe.
 
 ## Dados e fontes
 Veja `data/README.md` para URLs, datas de acesso, termos de uso, versões, páginas e perguntas de avaliação. Não adicione dados privados.

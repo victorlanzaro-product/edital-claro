@@ -59,6 +59,31 @@ def test_eval_quotes_land_on_the_recorded_location() -> None:
     assert checked >= 4
 
 
+def _by_location(document_id: str) -> dict[str, object]:
+    return {
+        chunk.location: chunk
+        for chunk in ingest_manifest(MANIFEST)
+        if chunk.document_id == document_id
+    }
+
+
+def test_section_is_the_heading_in_force_at_the_start() -> None:
+    edital_100 = _by_location("enap-edital-100-2022")
+    assert edital_100["pdf:1"].section == "1. DAS DISPOSIÇÕES PRELIMINARES"
+    assert edital_100["pdf:2"].section == "3. DA SUBMISSÃO DE INICIATIVAS"
+
+    edital_68 = _by_location("enap-edital-68-2024")
+    assert edital_68["pdf:1"].section == "1. DO OBJETO"
+    assert edital_68["pdf:2"].section == "2. DAS DISPOSIÇÕES PRELIMINARES"
+
+    edital_77 = _by_location("enap-edital-77-2025")
+    assert edital_77["pdf:1"].section == "1. DO OBJETO"
+    assert edital_77["pdf:2"].section == "2. DAS DISPOSIÇÕES PRELIMINARES"
+
+    receita = _by_location("esaf-edital-18-2014-afrfb")
+    assert receita["odt-segment:4"].section == "7. DOS CANDIDATOS COM DEFICIÊNCIA"
+
+
 def test_cli_writes_jsonl(tmp_path: Path) -> None:
     out = tmp_path / "chunks.jsonl"
     assert main(["ingest", "--manifest", str(MANIFEST), "--out", str(out)]) == 0

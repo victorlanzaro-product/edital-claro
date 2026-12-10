@@ -15,8 +15,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-_SECTION = re.compile(
-    r"^(?P<num>\d{1,2})\.\s+(?P<title>[A-ZÁÉÍÓÚÃÕÂÊÔÇ0-9][A-ZÁÉÍÓÚÃÕÂÊÔÇ0-9 \-–/]{4,90})$"
+_HEAD_LINE = re.compile(
+    r"^(?P<num>\d{1,2})\s*[.\-–]\s+(?P<title>[A-ZÁÉÍÓÚÃÕÂÊÔÇ][A-ZÁÉÍÓÚÃÕÂÊÔÇ0-9 \-–/ºª]*)$"
 )
 _PDF = "application/pdf"
 _ODT = "application/vnd.oasis.opendocument.text"
@@ -79,13 +79,72 @@ def _meta(document: dict) -> dict[str, str]:
     }
 
 
-def _section_in(lines: list[str], carried: str | None) -> str | None:
-    section = carried
-    for line in lines:
-        match = _SECTION.match(line.strip())
-        if match:
-            section = f"{match.group('num')}. {match.group('title').strip()}"
-    return section
+def _is_title(title: str) -> bool:
+    words = title.split()
+    letters = [char for char in title if char.isalpha()]
+    return (
+        len(words) >= 2
+        and len(letters) >= 4
+        and all(not char.islower() for char in letters)
+    )
+
+
+def _headings(lines: list[str]) -> list[tuple[int, str]]:
+    """Títulos de seção de primeiro nível, na ordem em que aparecem.
+
+    Aceita «1. DO OBJETO», «7 - DOS CANDIDATOS COM DEFICIÊNCIA» e o PDF
+    que quebra o número, o ponto e o título em linhas separadas. Não trata
+    «1.1» nem item de lista em minúsculas como seção.
+    """
+    cleaned = [line.strip() for line in lines]
+    found: list[tuple[int, str]] = []
+    index = 0
+    while index < len(cleaned):
+        line = cleaned[index]
+        match = _HEAD_LINE.match(line)
+        if match and _is_title(match.group("title")):
+            found.append((index, f"{match.group('num')}. {match.group('title').strip()}"))
+            index += 1
+            continue
+        if (
+            re.fullmatch(r"\d{1,2}", line)
+            and index + 2 < len(cleaned)
+            and cleaned[index + 1] in {".", "-", "–"}
+            and _is_title(cleaned[index + 2])
+        ):
+            found.append((index, f"{line}. {cleaned[index + 2]}"))
+            index += 3
+            continue
+        index += 1
+    return found
+
+
+def _ignorable_before_heading(line: str) -> bool:
+    text = line.strip()
+    if not text:
+        return True
+    if text.startswith("http://") or text.startswith("https://"):
+        return True
+    if "SEI/ENAP" in text or "sei.enap.gov.br" in text:
+        return True
+    return bool(re.fullmatch(r"\d{1,2}/\d{1,2}", text))
+
+
+def _section_at_start(lines: list[str], carried: str | None) -> tuple[str | None, str | None]:
+    """Seção que vale no início do trecho, e a última seção vista nele.
+
+    Um título que só aparece mais adiante não rotula este trecho. Ele passa
+    a valer no trecho seguinte, se aquele começar ainda sob esse título.
+    """
+    headings = _headings(lines)
+    last = headings[-1][1] if headings else carried
+    if not headings:
+        return carried, last
+    first_index, first_label = headings[0]
+    opens_here = all(_ignorable_before_heading(line) for line in lines[:first_index])
+    if carried is None or opens_here:
+        return first_label, last
+    return carried, last
 
 
 def _pdf_chunks(document: dict, path: Path) -> list[Chunk]:
@@ -101,13 +160,13 @@ def _pdf_chunks(document: dict, path: Path) -> list[Chunk]:
     for number, page in enumerate(reader.pages, start=1):
         raw = page.extract_text() or ""
         lines = [line.strip() for line in raw.splitlines() if line.strip()]
-        carried = _section_in(lines, carried)
+        section, carried = _section_at_start(lines, carried)
         text = normalize(raw)
         if not text:
             continue
         chunks.append(
             Chunk(
-                section=carried,
+                section=section,
                 page=number,
                 location=f"pdf:{number}",
                 text=text,
@@ -138,10 +197,10 @@ def _odt_chunks(document: dict, path: Path) -> list[Chunk]:
     chunks: list[Chunk] = []
     carried: str | None = None
     for index, text, lines in _odt_parts(path):
-        carried = _section_in(lines, carried)
+        section, carried = _section_at_start(lines, carried)
         chunks.append(
             Chunk(
-                section=carried,
+                section=section,
                 page=None,
                 location=f"odt-segment:{index}",
                 text=text,
