@@ -1,0 +1,33 @@
+{
+  "config_id": "bm25-extractive-v1",
+  "dataset_id": "edital-claro-eval-v1",
+  "split": "test",
+  "k": 3,
+  "metrics": {
+    "recall_at_3": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "mrr_at_3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334
+    },
+    "citation_coverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "citation_support": {
+      "numerator": 1,
+      "denominator": 3,
+      "value": 0.3333333333333333
+    },
+    "correct_abstention": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    }
+  }
+}
