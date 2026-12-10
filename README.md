@@ -12,16 +12,21 @@ Projeto de portfólio que demonstra um pipeline Python de RAG sobre um corpus pe
 Não é aconselhamento sobre concursos, não cobre todos os editais e não demonstra uso por pessoas ou eficácia em produção. As métricas se aplicam apenas ao corpus e às perguntas versionadas.
 
 ## Requisitos e instalação
-Python 3.12 e uv. `uv sync`; `uv run pytest`; `uv run edital-claro eval`.
-Modelos semânticos/LLM são opcionais e locais; a busca lexical e os testes não precisam baixá-los.
+Python 3.12 e uv. Na raiz: `uv sync`.
+
+Ingestão, já existente:
+
+```bash
+uv run edital-claro ingest --out data/derived/chunks.jsonl
+```
+
+Cada linha é um chunk com documento, seção quando reconhecida, página ou segmento, URL do item, URL do arquivo e data de acesso. `uv run pytest` cobre parsing e metadados. `edital-claro eval` ainda não existe.
 
 ## Dados e fontes
 Veja `data/README.md` para URLs, datas de acesso, termos de uso, versões, páginas e perguntas de avaliação. Não adicione dados privados.
 
 ## Reproduzir
-Comandos para ingestão, consulta e eval; inclua configuração, baseline, métricas e arquivo de resultados esperado. Não exponha dados de acesso ou credenciais.
+A ingestão acima não baixa modelo e não usa chave. Consulta, BM25 e eval ainda não existem. Não exponha credenciais.
 
 ## Limitações e segurança
 Citações podem estar erradas; confira o documento original. Texto recuperado é dado não confiável. O sistema deve se abster sem suporte.
-
-> Status: em construção. Os comandos acima são a interface planejada; ainda não existem.

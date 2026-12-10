@@ -14,7 +14,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,4 +23,5 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: false
-      - run: uv run --with pypdf python -m unittest tests.test_eval_contract
+      - run: uv sync --frozen
+      - run: uv run pytest -q
