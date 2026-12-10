@@ -1,0 +1,78 @@
+{
+  "corpus_id": "edital-claro-corpus-v1",
+  "accessed_on": "2026-12-09",
+  "selection_note": "Quatro editais oficiais cujo item no Repositório Institucional da ENAP registra a Licença Padrão ENAP. Outros arquivos do mesmo item (manuais, resultados, listas e provas) ficaram de fora.",
+  "documents": [
+    {
+      "id": "enap-edital-100-2022",
+      "title": "Edital nº 100, de 29 de junho de 2022. 26º Concurso Inovação no Setor Público",
+      "issuer": "Fundação Escola Nacional de Administração Pública (Enap)",
+      "rights_holder": "Escola Nacional de Administração Pública (Enap)",
+      "item_url": "https://repositorio.enap.gov.br/handle/1/7136",
+      "file_url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/3f635910-5732-4220-8668-d717d79f7d50/content",
+      "accessed_on": "2026-12-09",
+      "filename": "enap-edital-100-2022.pdf",
+      "sha256": "9396ebd447eec321995a15252d850062ccb23f80e1e08ace44c26e7328f71fd0",
+      "media_type": "application/pdf",
+      "license": "Termo::Licença Padrão ENAP: É permitida a reprodução e a exibição para uso educacional ou informativo, desde que respeitado o crédito ao autor original e citada a fonte (http://www.enap.gov.br). Permitida a inclusão da obra em Repositórios ou Portais de Acesso Aberto, desde que fique claro para os usuários esses “termos de uso” e quem é o detentor dos direitos autorais, a Escola Nacional de Administração Pública (ENAP). Proibido o uso comercial. Permitida a criação de obras derivadas, desde que respeitado o crédito ao autor original. Essa licença é compatível com a Licença Creative Commons (by-nc-sa).",
+      "pages": {
+        "count": 6,
+        "how_counted": "Número de páginas do PDF (ferramenta file e pypdf). O cabeçalho de cada página traz n/6, de 1/6 a 6/6."
+      }
+    },
+    {
+      "id": "enap-edital-68-2024",
+      "title": "Edital nº 68, de 29 de maio de 2024. 28º Concurso Inovação no Setor Público",
+      "issuer": "Fundação Escola Nacional de Administração Pública (Enap)",
+      "rights_holder": "Escola Nacional de Administração Pública (Enap)",
+      "item_url": "https://repositorio.enap.gov.br/handle/1/7917",
+      "file_url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/700397c1-a99b-48f7-8fa6-5142a85411b7/content",
+      "accessed_on": "2026-12-09",
+      "filename": "enap-edital-68-2024.pdf",
+      "sha256": "53d3481204d549cec9a6ef0be50e46128e9aace3c8830663aeea123c42a200c5",
+      "media_type": "application/pdf",
+      "license": "Termo::Licença Padrão ENAP: É permitida a reprodução e a exibição para uso educacional ou informativo, desde que respeitado o crédito ao autor original e citada a fonte (http://www.enap.gov.br). Permitida a inclusão da obra em Repositórios ou Portais de Acesso Aberto, desde que fique claro para os usuários esses “termos de uso” e quem é o detentor dos direitos autorais, a Escola Nacional de Administração Pública (ENAP). Proibido o uso comercial. Permitida a criação de obras derivadas, desde que respeitado o crédito ao autor original. Essa licença é compatível com a Licença Creative Commons (by-nc-sa).",
+      "pages": {
+        "count": 10,
+        "how_counted": "Número de páginas do PDF. O rodapé SEI marca pg. 1 a pg. 9 nas nove primeiras páginas. A página 10 é o bloco de assinatura."
+      }
+    },
+    {
+      "id": "enap-edital-77-2025",
+      "title": "Edital nº 77, de 25 de abril de 2025. 29º Concurso Inovação no Setor Público",
+      "issuer": "Fundação Escola Nacional de Administração Pública (Enap)",
+      "rights_holder": "Escola Nacional de Administração Pública (Enap)",
+      "item_url": "https://repositorio.enap.gov.br/handle/1/8545",
+      "file_url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/37b588e2-6e30-4c69-89d0-f6fc6e8e0073/content",
+      "accessed_on": "2026-12-09",
+      "filename": "enap-edital-77-2025.pdf",
+      "sha256": "611ee453268b77b849db728d7305d58ada9f97151183da818a5a7396b7161919",
+      "media_type": "application/pdf",
+      "license": "Termo::Licença Padrão ENAP: É permitida a reprodução e a exibição para uso educacional ou informativo, desde que respeitado o crédito ao autor original e citada a fonte (http://www.enap.gov.br). Permitida a inclusão da obra em Repositórios ou Portais de Acesso Aberto, desde que fique claro para os usuários esses “termos de uso” e quem é o detentor dos direitos autorais, a Escola Nacional de Administração Pública (ENAP). Proibido o uso comercial. Permitida a criação de obras derivadas, desde que respeitado o crédito ao autor original. Essa licença é compatível com a Licença Creative Commons (by-nc-sa).",
+      "pages": {
+        "count": 9,
+        "how_counted": "Número de páginas do PDF. O rodapé SEI marca pg. 1 na primeira página e pg. 8 na oitava. A página 9 continua o item 13.6 e traz a assinatura; não foi visto rodapé pg. 9."
+      }
+    },
+    {
+      "id": "esaf-edital-18-2014-afrfb",
+      "title": "Edital ESAF nº 18, de 7 de março de 2014. Concurso público para Auditor-Fiscal da Receita Federal do Brasil",
+      "issuer": "Escola de Administração Fazendária (ESAF)",
+      "author": "Escola de Administração Fazendária (Esaf)",
+      "rights_holder": "Escola Nacional de Administração Pública (Enap)",
+      "item_url": "https://repositorio.enap.gov.br/handle/1/5587",
+      "file_url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/813bc642-f893-4005-8364-1c348818ce24/content",
+      "accessed_on": "2026-12-09",
+      "filename": "esaf-edital-18-2014-afrfb.odt",
+      "sha256": "7fed8ea09c6fa69d610c89c7ed4a116bb3e19d48b7ca916b82e5c4c5bd12fcb9",
+      "media_type": "application/vnd.oasis.opendocument.text",
+      "license": "Termo::Licença Padrão ENAP: É permitida a reprodução e a exibição para uso educacional ou informativo, desde que respeitado o crédito ao autor original e citada a fonte (http://www.enap.gov.br). Permitida a inclusão da obra em Repositórios ou Portais de Acesso Aberto, desde que fique claro para os usuários esses “termos de uso” e quem é o detentor dos direitos autorais, a Escola Nacional de Administração Pública (ENAP). Proibido o uso comercial. Permitida a criação de obras derivadas, desde que respeitado o crédito ao autor original. Essa licença é compatível com a Licença Creative Commons (by-nc-sa).",
+      "pages": {
+        "count": null,
+        "repository_physical_description": "Edital de abertura, 16 páginas",
+        "soft_page_breaks_in_content_xml": 16,
+        "how_counted": "O metadado do item diz 16 páginas. O content.xml local tem 16 marcas text:soft-page-break. Não houve conversão para PDF, então a paginação impressa não foi recontada. O trecho da taxa de inscrição está antes do primeiro soft-page-break."
+      }
+    }
+  ]
+}
