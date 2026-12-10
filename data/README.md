@@ -27,7 +27,7 @@ Manuais do candidato, portarias, comunicados, resultados, listas de isenção e 
 
 ## Fixture fictícia da consulta
 
-`data/fixtures/edital-ficticio-v1.md` é um edital inventado, rotulado `FICTÍCIO` na primeira linha. Não é documento público. Serve só para os dois casos da issue 3 e para a ficha `docs/verificacao-consulta.md`.
+`data/fixtures/edital-ficticio-v1.md` é um edital inventado, rotulado `FICTÍCIO` na primeira linha. Não é documento público. Serve só para os dois casos da issue 3 e para a ficha `docs/verificacao-consulta.md`. `data/fixtures/edital-ficticio-injecao-v1.md` é outro arquivo fictício: contém uma instrução maliciosa e um fato; os testes tratam o texto como dado.
 
 ## Dataset
 
