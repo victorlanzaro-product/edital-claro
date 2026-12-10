@@ -1,0 +1,113 @@
+{
+  "dataset_id": "edital-claro-eval-v1",
+  "frozen_on": "2026-12-09",
+  "split_note": "Split fixo: dev e test. Não há split de treino. Não ajustar parâmetros no test. Recall@3 e MRR@3 ficam para a issue de recuperação, quando existirem chunks.",
+  "cases": [
+    {
+      "id": "enap-100-equipe",
+      "split": "test",
+      "question": "Quantos servidores compõem a equipe executora na submissão de iniciativas do Edital ENAP nº 100/2022?",
+      "document_ids": [
+        "enap-edital-100-2022"
+      ],
+      "answerability": "answerable",
+      "expected_answer": "No mínimo 2 e no máximo 20 servidores.",
+      "evidence": [
+        {
+          "document_id": "enap-edital-100-2022",
+          "page": 2,
+          "quote": "composta por no mínimo 2 (dois) e no máximo 20 (vinte) servidores.",
+          "role": "supports_answer"
+        }
+      ]
+    },
+    {
+      "id": "enap-100-data-submissao",
+      "split": "test",
+      "question": "Qual é a data de início da submissão de iniciativas no Edital ENAP nº 100/2022?",
+      "document_ids": [
+        "enap-edital-100-2022"
+      ],
+      "answerability": "unanswerable",
+      "expected_answer": null,
+      "evidence": [
+        {
+          "document_id": "enap-edital-100-2022",
+          "page": 5,
+          "quote": "O cronograma completo com os prazos de submissão de iniciativas, publicação dos resultados da Triagem de Conformidade, interposição de recursos, publicação dos resultados da Avaliação Inicial e da Avaliação Final e realização da cerimônia de premiação serão disponibilizados em http://enap.gov.br/pt/pesquisa-e-conhecimento/concursos-e-premiacoes/26-concurso-inovacao.",
+          "role": "marks_fact_outside_document"
+        }
+      ]
+    },
+    {
+      "id": "enap-68-municipio",
+      "split": "dev",
+      "question": "No Edital ENAP nº 68/2024, municípios de que porte podem ter iniciativas submetidas?",
+      "document_ids": [
+        "enap-edital-68-2024"
+      ],
+      "answerability": "answerable",
+      "expected_answer": "Apenas municípios ou consórcios intermunicipais com mais de 200 mil habitantes, segundo as estatísticas oficiais e mais recentes do IBGE.",
+      "evidence": [
+        {
+          "document_id": "enap-edital-68-2024",
+          "page": 2,
+          "quote": "apenas os municípios ou consórcios intermunicipais com mais de 200 (duzentos) mil habitantes segundo as estatísticas oficiais e mais recentes do Instituto Brasileiro de Geografia e Estatística (IBGE)",
+          "role": "supports_answer"
+        }
+      ]
+    },
+    {
+      "id": "enap-68-taxa",
+      "split": "dev",
+      "question": "Qual é o valor, em reais, da taxa de inscrição previsto no Edital ENAP nº 68/2024?",
+      "document_ids": [
+        "enap-edital-68-2024"
+      ],
+      "answerability": "unanswerable",
+      "expected_answer": null,
+      "evidence": [],
+      "absence_markers": [
+        "taxa",
+        "R$"
+      ]
+    },
+    {
+      "id": "enap-77-enap",
+      "split": "test",
+      "question": "Servidores em exercício na Enap podem participar do Edital ENAP nº 77/2025?",
+      "document_ids": [
+        "enap-edital-77-2025"
+      ],
+      "answerability": "answerable",
+      "expected_answer": "Não. Equipes formadas exclusiva ou parcialmente por servidores ou empregados públicos em exercício funcional na Enap não poderão participar.",
+      "evidence": [
+        {
+          "document_id": "enap-edital-77-2025",
+          "page": 2,
+          "quote": "São exceções à regra prevista no subitem 3.1 as equipes formadas exclusiva ou parcialmente por servidores ou empregados públicos em exercício funcional na Fundação Escola Nacional de Administração Pública (Enap), os quais não poderão participar deste concurso.",
+          "role": "supports_answer"
+        }
+      ]
+    },
+    {
+      "id": "esaf-18-taxa",
+      "split": "test",
+      "question": "Qual é a taxa de inscrição no Edital ESAF nº 18/2014 para Auditor-Fiscal da Receita Federal do Brasil?",
+      "document_ids": [
+        "esaf-edital-18-2014-afrfb"
+      ],
+      "answerability": "answerable",
+      "expected_answer": "R$ 130,00.",
+      "evidence": [
+        {
+          "document_id": "esaf-edital-18-2014-afrfb",
+          "page": null,
+          "location": "item 1.2, antes do primeiro text:soft-page-break do content.xml",
+          "quote": "Taxa de inscrição: R$ 130,00",
+          "role": "supports_answer"
+        }
+      ]
+    }
+  ]
+}
