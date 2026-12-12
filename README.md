@@ -13,7 +13,7 @@ Não é aconselhamento sobre concursos, não cobre todos os editais e não demon
 
 Mapa do fluxo PDF → extração → chunks → índice em memória → recuperação → resposta/abstenção → citação: `docs/mapa-arquitetura.md`.
 
-## Requisitos e instalação
+## Instalação e setup
 Python 3.12 e uv. Na raiz:
 
 ```bash
@@ -22,7 +22,7 @@ uv run ruff check src tests
 uv run pytest -q
 ```
 
-## Exemplo reproduzível
+## Uso e demo reproduzível
 
 Ingestão (reprocessa o manifesto; o JSONL não é lido de volta por `ask`):
 
