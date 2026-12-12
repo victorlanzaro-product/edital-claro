@@ -9,11 +9,11 @@ CLI Python de portfólio: ingestão rastreável de um corpus pequeno de editais 
 - Custo e privacidade: sem API paga e sem credenciais; embeddings opcionais só na máquina local.
 
 ## O que não prova
-Não é aconselhamento sobre concursos, não cobre todos os editais e não demonstra uso por pessoas nem eficácia em produção. As métricas valem só para o corpus e as perguntas versionadas. Não há geração por LLM: a resposta factual é o trecho extraído. Texto recuperado é dado; instruções dentro do documento não são executadas.
+Não é aconselhamento sobre concursos, não cobre a totalidade dos editais e não demonstra uso por pessoas nem eficácia em produção. As métricas valem só para o corpus e as perguntas versionadas. Não há geração por LLM: a resposta factual é o trecho extraído. Texto recuperado é dado; instruções dentro do documento não são executadas.
 
 Mapa do fluxo PDF → extração → chunks → índice em memória → recuperação → resposta/abstenção → citação: `docs/mapa-arquitetura.md`.
 
-## Requisitos e instalação
+## Instalação e setup
 Python 3.12 e uv. Na raiz:
 
 ```bash
@@ -22,7 +22,7 @@ uv run ruff check src tests
 uv run pytest -q
 ```
 
-## Exemplo reproduzível
+## Uso e demo reproduzível
 
 Ingestão (reprocessa o manifesto; o JSONL não é lido de volta por `ask`):
 
